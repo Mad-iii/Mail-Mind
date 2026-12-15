@@ -7,7 +7,7 @@ const groq = new OpenAI({
   baseURL: "https://api.groq.com/openai/v1",
 })
 
-const MODEL = "llama-3.3-70b-versatile"
+const MODEL = "openai/gpt-oss-120b"
 
 async function chat(systemPrompt: string, userMessage: string): Promise<string> {
   const res = await groq.chat.completions.create({
