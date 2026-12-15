@@ -7,7 +7,7 @@ AI-powered email summaries and classification. Sign in with Google, ask in plain
 - **Next.js 14** — frontend + API routes (no separate backend needed)
 - **NextAuth.js** — Google OAuth (handles login + Gmail token securely)
 - **Gmail API** — fetches real emails using the user's OAuth token
-- **Groq + LLaMA 3.3** — AI agents for orchestration, summarization, classification
+- **Groq + gpt-oss-120b** — AI agents for orchestration, summarization, classification
 - **Vercel** — deployment (free tier works)
 
 ---
