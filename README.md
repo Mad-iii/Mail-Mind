@@ -2,6 +2,8 @@
 
 AI-powered email summaries and classification. Sign in with Google, ask in plain English, get instant insights about your inbox.
 
+**Live:** https://mail-mind-agentic.vercel.app
+
 ## Stack
 
 - **Next.js 14** — frontend + API routes (no separate backend needed)
@@ -17,8 +19,8 @@ AI-powered email summaries and classification. Sign in with Google, ask in plain
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/email-assistant.git
-cd email-assistant
+git clone https://github.com/Mad-iii/Mail-Mind.git
+cd Mail-Mind
 npm install
 ```
 
@@ -108,17 +110,14 @@ Back in Google Cloud Console → Credentials → your OAuth client:
 
 ## How it works
 
-```
-User types a query
-      ↓
-Orchestrator Agent (Groq) → returns JSON plan
-      ↓
-Gmail API fetches emails using user's OAuth token  ← runs server-side, token never exposed
-      ↓
-Summarizer Agent (Groq) → 2-3 sentence summaries
-Classifier Agent (Groq) → category + priority tags
-      ↓
-Results rendered in UI
+```mermaid
+flowchart TD
+    U[You ask a question] --> O[Orchestrator agent<br/>makes a plan]
+    O --> G[Gmail API<br/>read only, on the server]
+    G --> S[Summarizer agent<br/>2 to 3 sentences each]
+    G --> C[Classifier agent<br/>category and priority]
+    S --> R[Results on screen]
+    C --> R
 ```
 
 **Security model:**
@@ -150,3 +149,7 @@ src/
   types/
     next-auth.d.ts              # Session type extension
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
